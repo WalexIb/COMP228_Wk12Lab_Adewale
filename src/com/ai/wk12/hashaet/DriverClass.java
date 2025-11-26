@@ -15,37 +15,50 @@ public class DriverClass {
         int balance = sc.nextInt();
 
         // HashSet of Accounts
-        HashSet<Account> accountSet = new HashSet<>();
+        HashSet<Account> hashset = new HashSet<>();
 
-        // Create account object
+        // Create account
         Account acc = new Account(accNo, balance);
 
         // Add to HashSet
-        accountSet.add(acc);
+        hashset.add(acc);
 
         // Try adding duplicate
-        System.out.println("\nTrying to add duplicate...");
-        boolean added = accountSet.add(new Account(accNo, balance));
+        System.out.println("\nTrying to add duplicate account...");
+        boolean added = hashset.add(new Account(accNo, balance));
         System.out.println("Duplicate added? " + added);
 
-        // Perform transactions
-        System.out.println("\n--- Credit 5 times ---");
+        int totalTransactions = 0;
+
+        // === 5 CREDIT TRANSACTIONS ===
+        System.out.println("\nEnter 5 credit transactions:");
         for (int i = 1; i <= 5; i++) {
-            System.out.print("Enter credit amount " + i + ": ");
-            acc.credit(sc.nextInt());
+            System.out.print("Credit amount " + i + ": ");
+            int amt = sc.nextInt();
+            acc.credit(amt);
+            totalTransactions++;
         }
 
-        System.out.println("\n--- Debit 3 times ---");
+        // === 3 DEBIT TRANSACTIONS ===
+        System.out.println("\nEnter 3 debit transactions:");
         for (int i = 1; i <= 3; i++) {
-            System.out.print("Enter debit amount " + i + ": ");
-            acc.debit(sc.nextInt());
+            System.out.print("Debit amount " + i + ": ");
+            int amt = sc.nextInt();
+            acc.debit(amt);
+            totalTransactions++;
         }
 
-        // Print account info
+        // === SHOW RESULTS ===
         System.out.println("\n--- Account Summary ---");
-        for (Account a : accountSet) {
-            System.out.println(a);
+        System.out.println("Total Transactions: " + totalTransactions);
+
+        // Iterate using Iterator
+        Iterator<Account> it = hashset.iterator();
+        while (it.hasNext()) {
+            System.out.println(it.next());
         }
+
+        // === EXIT OPTION ===
         System.out.println("\nType 'exit' to close the application.");
         String closeCmd = sc.next();
 
@@ -56,7 +69,3 @@ public class DriverClass {
         sc.close();
     }
 }
-
-
-
-

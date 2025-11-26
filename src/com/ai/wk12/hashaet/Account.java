@@ -8,7 +8,7 @@ public class Account {
     private int balance;
     private String accNo;
 
-    // HashSet to store transaction values (credits + debits)
+ // HashSet to store transaction values (credits + debits)
 HashSet<Integer> transactions = new HashSet<>();
 
 public Account(String accNo, int balance) {
